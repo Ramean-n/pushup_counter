@@ -572,8 +572,9 @@ def _workout_panel() -> None:
         except Exception as error:
             _close_workout(workout)
             workout.error = str(error)
-    st.markdown("### Processing Video")
-    preview_placeholder = st.empty()
+    processing_section = st.container(key="processing_video_section")
+    processing_section.markdown("### Processing Video")
+    preview_placeholder = processing_section.empty()
     if workout.last_frame is not None:
         preview = cv2.cvtColor(workout.last_frame, cv2.COLOR_BGR2RGB)
         encoded, preview_bytes = cv2.imencode(".jpg", preview)
