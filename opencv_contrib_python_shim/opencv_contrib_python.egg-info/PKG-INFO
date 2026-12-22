@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: opencv-contrib-python
+Version: 5.1.0.95
+Requires-Dist: opencv-contrib-python-headless<6,>=4.10.0.84
+Dynamic: requires-dist

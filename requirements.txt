@@ -1,5 +1,5 @@
 mediapipe==1.2.3
-opencv-contrib-python-headless>=4.10.0.84,<6
+./opencv_contrib_python_shim
 numpy>=1.26,<3
 pandas>=2.2,<4
 streamlit>=1.40,<2
