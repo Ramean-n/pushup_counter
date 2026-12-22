@@ -575,7 +575,16 @@ def _workout_panel() -> None:
     st.markdown("### Processing Video")
     if workout.last_frame is not None:
         preview = cv2.cvtColor(workout.last_frame, cv2.COLOR_BGR2RGB)
-        st.image(preview, channels="RGB", use_container_width=True)
+        encoded, preview_bytes = cv2.imencode(".jpg", preview)
+        if not encoded:
+            raise OSError("Could not encode the processed video frame.")
+        st.image(
+            preview_bytes.tobytes(),
+            output_format="JPEG",
+            use_container_width=True,
+        )
+    else:
+        st.caption("Waiting for the first processed frame...")
     st.progress(workout.progress / 100.0,
                 text=f"Current rep depth: {workout.progress:.0f}%")
     if workout.frame_count:
